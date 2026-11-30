@@ -19,13 +19,21 @@ record written as the pair (count, integer). `step` appends that record to the s
 far; `seg k` is the k-th segment, so `seg k` is a prefix of `seg (k+1)`, and the sequence is the
 limit of these segments. -/
 
-def firstOrder (s : List ℕ) : List ℕ := (s.reverse.eraseDups).reverse
+/-- First-occurrence order: Mathematica's `DeleteDuplicates` keeps the first occurrence of each
+element, and Mathlib's `List.eraseDups` does the same. `s.eraseDups` is therefore the order the
+entry's code uses. (The order matters: taking last-occurrence order, as
+`(s.reverse.eraseDups).reverse` does, generates 2,1,2,1,1,2,2,3,... which diverges from the
+published sequence at index 3, where the entry has 2.) -/
+def firstOrder (s : List ℕ) : List ℕ := s.eraseDups
 
 def step (s : List ℕ) : List ℕ := s ++ ((firstOrder s).map (fun x => [s.count x, x])).flatten
 
 def seg : ℕ → List ℕ
   | 0 => [2]
   | n + 1 => step (seg n)
+
+example : seg 4 = [2, 1, 2, 2, 2, 1, 1, 4, 2, 3, 1, 5, 2, 4, 1, 1, 4, 1, 3] := by
+  decide
 
 /-- Kimberling's conjecture (Mar 25 2013) says "every nonnegative integer occurs". Stated over
 the nonnegative integers the claim is FALSE, and this is proved in Lean: 0 never occurs, because
