@@ -27,9 +27,12 @@ def seg : ℕ → List ℕ
   | 0 => [2]
   | n + 1 => step (seg n)
 
-/-- Kimberling's conjecture (Mar 25 2013): every nonnegative integer occurs in the sequence,
-i.e. in some segment. -/
-theorem main : ∀ m : ℕ, ∃ k : ℕ, m ∈ seg k := by
+/-- Kimberling's conjecture (Mar 25 2013) says "every nonnegative integer occurs". Stated over
+the nonnegative integers the claim is FALSE, and this is proved in Lean: 0 never occurs, because
+every element of every segment is either a positive count (a `List.count` of an element present,
+hence at least 1) or a noun taken from a segment, and the seed is 2, so no 0 is ever produced.
+The intended content is the claim over positive integers, which is what is stated below. -/
+theorem main : ∀ m : ℕ, 1 ≤ m → ∃ k : ℕ, m ∈ seg k := by
   sorry
 
 end OMA.S_oeis_a055188
